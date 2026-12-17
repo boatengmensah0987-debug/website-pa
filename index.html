@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#20362b">
+  <title>Abeka Joints — Late nights, well fed</title>
+  <meta name="description" content="Order your Abeka Joints night-time favourites for pickup or delivery.">
+  <link rel="stylesheet" href="/app.css">
+  <script src="/customer.js" defer></script>
+</head>
+<body class="customer-site">
+  <header class="site-header">
+    <a class="wordmark" href="/" aria-label="Abeka Joints home">
+      <span class="brand-stamp">AJ</span>
+      <span>ABEKA <b>JOINTS</b><small>Accra · after dark</small></span>
+    </a>
+    <nav class="site-nav" aria-label="Customer navigation">
+      <button class="nav-tab active" data-page="menu-page">The menu</button>
+      <button class="nav-tab" data-page="service-page">Pickup & delivery</button>
+      <button class="nav-tab" data-page="preorder-page">Pre-order</button>
+      <button class="nav-tab orders-tab" data-page="my-orders-page">My orders <span id="order-count" class="nav-count">0</span></button>
+    </nav>
+    <a class="staff-shortcut" href="/staff">Staff sign in <span aria-hidden="true">↗</span></a>
+    <button class="mobile-menu-button" id="mobile-menu-button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+  </header>
+
+  <main>
+    <section class="page customer-page" id="menu-page">
+      <div class="night-hero">
+        <div class="hero-copy">
+          <div class="kicker"><span class="tiny-sun">✳</span> YOUR NIGHT, SORTED</div>
+          <h1>Big flavour.<br><em>No long wait.</em></h1>
+          <p>Good Ghanaian food for the ride home, the late shift, and everything after sunset.</p>
+          <button class="button button-lime" data-scroll="menu-section">See what's cooking <span>↓</span></button>
+          <div class="hero-footnote"><span class="open-dot"></span> Taking orders tonight <span class="footnote-divider">·</span> Pickup or doorstep</div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-glow"></div>
+          <div class="food-plate"><span>🍛</span></div>
+          <div class="art-sticker">FRESH<br>AFTER<br>DARK</div>
+          <div class="art-spark art-spark-one">✳</div>
+          <div class="art-spark art-spark-two">✳</div>
+        </div>
+        <div class="hero-index">01 <span>/</span> TONIGHT'S GOOD THING</div>
+      </div>
+
+      <div class="content-heading" id="menu-section">
+        <div><div class="kicker kicker-dark">FROM OUR KITCHEN</div><h2>A little something <em>good.</em></h2></div>
+        <div class="heading-aside">Made to order.<br>Worth staying up for.</div>
+      </div>
+      <div class="category-tabs" id="category-tabs" aria-label="Menu categories"></div>
+      <div class="menu-layout">
+        <div class="food-grid" id="menu-grid"><div class="loading-card">Setting the table…</div></div>
+        <aside class="basket-panel">
+          <div class="basket-title"><h3>Your bag</h3><span class="basket-badge" id="basket-count">0</span></div>
+          <p class="basket-subtitle">A good night starts here.</p>
+          <div id="cart-items" class="cart-items"></div>
+          <div id="cart-empty" class="cart-empty"><span>◌</span><p>Your bag's taking a breather.</p><small>Add a favourite to get going.</small></div>
+          <div class="basket-total"><span>Subtotal</span><strong id="cart-total">GH₵0.00</strong></div>
+          <button class="button button-green button-wide" id="checkout-button" disabled>Choose pickup or delivery <span>→</span></button>
+          <p class="basket-footnote">No surprises at checkout.</p>
+        </aside>
+      </div>
+      <div class="bottom-bag" id="bottom-bag"><span><b id="bottom-bag-count">0</b> items · <b id="bottom-bag-total">GH₵0.00</b></span><button class="button button-green" id="mobile-checkout">View bag <span>→</span></button></div>
+    </section>
+
+    <section class="page inner-page hidden" id="service-page">
+      <div class="page-banner">
+        <div class="kicker kicker-dark">GET IT YOUR WAY</div>
+        <h1>Pickup or <em>delivery.</em></h1>
+        <p>Pick a time that works. We'll have your order ready.</p>
+      </div>
+      <div class="service-columns">
+        <article class="service-card pickup-card">
+          <div class="service-icon">↗</div><div class="kicker kicker-dark">COME BY</div>
+          <h2>Easy pickup.</h2><p>Skip the wait. Choose a collection time and we'll have your food ready at the counter.</p>
+          <button class="button button-green" data-service="Pickup" data-page="checkout-page">Choose pickup <span>→</span></button>
+        </article>
+        <article class="service-card delivery-card">
+          <div class="service-icon">⌖</div><div class="kicker kicker-dark">WE'LL COME TO YOU</div>
+          <h2>Doorstep delivery.</h2><p>Pick an available delivery time and share your live location with our rider.</p>
+          <div class="slot-preview" id="service-slots">Checking tonight's times…</div>
+          <button class="button button-green" data-service="Delivery" data-page="checkout-page">Choose delivery <span>→</span></button>
+        </article>
+      </div>
+      <div class="service-note"><span>✳</span> Orders are made fresh. During a busy rush, we'll keep you posted from your order page.</div>
+    </section>
+
+    <section class="page inner-page hidden" id="preorder-page">
+      <div class="page-banner preorder-banner">
+        <div class="kicker kicker-dark">SAVE YOUR SPOT</div>
+        <h1>Tomorrow's sorted <em>tonight.</em></h1>
+        <p>Delivery windows tonight close at 10:40 pm. Pre-order any time for a future date and choose an available time.</p>
+      </div>
+      <div class="preorder-layout">
+        <div class="preorder-note">
+          <span class="preorder-star">✳</span>
+          <h2>Good plans<br>taste better.</h2>
+          <p>Your pre-order gets made fresh for the date and time you choose. Add items from the menu, then select “Pre-order” at checkout.</p>
+          <button class="text-button" data-page="menu-page">Browse the menu <span>→</span></button>
+        </div>
+        <div class="preorder-times">
+          <div class="kicker kicker-dark">USUAL NIGHT WINDOWS</div>
+          <div class="time-row"><span>FIRST RUN</span><b>7:30 pm</b></div>
+          <div class="time-row"><span>SECOND RUN</span><b>8:30 pm</b></div>
+          <div class="time-row"><span>THIRD RUN</span><b>9:30 pm</b></div>
+          <div class="time-row"><span>LAST CALL</span><b>10:20–10:40 pm</b></div>
+          <div class="time-live" id="preorder-clock">Checking today's availability…</div>
+          <button class="button button-green button-wide" data-page="checkout-page">Plan a pre-order <span>→</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="page inner-page hidden" id="checkout-page">
+      <div class="page-banner compact-banner">
+        <button class="text-button back-button" data-page="menu-page">← Back to menu</button>
+        <div class="kicker kicker-dark">ONE LAST THING</div>
+        <h1>Make it <em>yours.</em></h1>
+        <p>Your items, your time, and where to find you.</p>
+      </div>
+      <div class="checkout-layout">
+        <form id="checkout-form" class="checkout-form">
+          <fieldset class="choice-fieldset">
+            <legend>01 / How are you getting it?</legend>
+            <div class="choice-pills">
+              <label class="choice-pill"><input type="radio" name="fulfillment" value="Pickup" checked><span>Pickup <small>Grab it at the counter</small></span></label>
+              <label class="choice-pill"><input type="radio" name="fulfillment" value="Delivery"><span>Delivery <small>Bring it to my door</small></span></label>
+            </div>
+          </fieldset>
+          <fieldset class="choice-fieldset">
+            <legend>02 / Tonight or another day?</legend>
+            <div class="choice-pills">
+              <label class="choice-pill"><input type="radio" name="scheduleType" value="Tonight" checked><span>Tonight <small>Choose a time below</small></span></label>
+              <label class="choice-pill"><input type="radio" name="scheduleType" value="Pre-order"><span>Pre-order <small>For a future date</small></span></label>
+            </div>
+          </fieldset>
+          <div class="form-pair">
+            <label class="field-label">Date
+              <input id="scheduled-date" name="scheduledDate" type="date" required>
+            </label>
+            <label class="field-label">Time
+              <select id="delivery-slot" name="deliverySlot" required></select>
+            </label>
+          </div>
+          <div class="delivery-fields hidden" id="delivery-fields">
+            <label class="field-label">Drop-off address / directions
+              <input id="delivery-address" name="address" maxlength="220" placeholder="House number, street, landmark">
+            </label>
+            <div class="location-box">
+              <div><b>Share your live location</b><small>Only shared with the Abeka Joints delivery team for this order.</small></div>
+              <button type="button" class="button button-outline" id="share-location">⌖ Share location</button>
+              <div class="location-status" id="location-status">Location not shared yet.</div>
+            </div>
+          </div>
+          <fieldset class="choice-fieldset">
+            <legend>03 / How would you like to pay?</legend>
+            <div class="choice-pills">
+              <label class="choice-pill"><input type="radio" name="paymentMethod" value="Mobile Money" checked><span>Mobile Money <small>Secure checkout</small></span></label>
+              <label class="choice-pill"><input type="radio" name="paymentMethod" value="Cash"><span>Cash <small>Pay at pickup / delivery</small></span></label>
+            </div>
+            <div class="secure-payment-note">For Mobile Money, Paystack's secure checkout will ask for your number and PIN. Abeka Joints never sees or stores your PIN.</div>
+          </fieldset>
+          <fieldset class="choice-fieldset customer-fields">
+            <legend>04 / Who's ordering?</legend>
+            <div class="form-pair">
+              <label class="field-label">Your name<input name="customerName" maxlength="100" autocomplete="name" required placeholder="First and last name"></label>
+              <label class="field-label">Phone number<input name="phone" type="tel" autocomplete="tel" required placeholder="+233 24 000 0000"></label>
+            </div>
+            <label class="field-label">Email for your receipt<input name="email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+          </fieldset>
+          <div class="checkout-error" id="checkout-error" role="alert"></div>
+          <button class="button button-green button-wide place-order-button" type="submit" id="place-order">Place my order <span>→</span></button>
+          <p class="checkout-privacy">Your details are used to prepare and deliver this order. Your customer number stays the same when you order again.</p>
+        </form>
+        <aside class="checkout-summary">
+          <div class="kicker kicker-dark">ON THE TABLE</div><h3>Your order</h3>
+          <div id="checkout-items" class="checkout-items"></div>
+          <div class="summary-total"><span>Total</span><b id="checkout-total">GH₵0.00</b></div>
+          <div class="summary-mark">A little late-night<br><em>comfort.</em></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="page inner-page hidden" id="my-orders-page">
+      <div class="page-banner">
+        <div class="kicker kicker-dark">YOUR ABEKA JOINTS</div>
+        <h1>Good to see <em>you.</em></h1>
+        <p>Order updates and your previous favourites, all in one place.</p>
+      </div>
+      <div class="customer-number-card hidden" id="customer-number-card"><span>YOUR REGULAR NUMBER</span><b id="customer-number"></b><small>Keep this number — it stays yours whenever you order.</small></div>
+      <div class="customer-orders" id="customer-orders"><div class="empty-orders">Your order list will show up here after your first order.</div></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="wordmark footer-mark" href="/"><span class="brand-stamp">AJ</span><span>ABEKA <b>JOINTS</b><small>Accra · after dark</small></span></a>
+    <p>Good food, no fuss. Made fresh in Accra.</p>
+    <span class="footer-copy">© Abeka Joints · Please order responsibly.</span>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

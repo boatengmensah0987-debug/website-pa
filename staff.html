@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#20362b">
+  <title>Staff sign in — Abeka Joints</title>
+  <link rel="stylesheet" href="/app.css">
+  <script src="/staff.js" defer></script>
+</head>
+<body class="staff-site">
+  <header class="site-header staff-header">
+    <a class="wordmark" href="/" aria-label="Abeka Joints customer website">
+      <span class="brand-stamp">AJ</span>
+      <span>ABEKA <b>JOINTS</b><small>STAFF DESK</small></span>
+    </a>
+    <a class="staff-shortcut" href="/">Customer website <span aria-hidden="true">↗</span></a>
+  </header>
+  <main class="staff-main">
+    <section class="login-layout" id="login-screen">
+      <div class="login-poster">
+        <div class="kicker">THE NIGHT SHIFT</div>
+        <h1>One good<br>order at a <em>time.</em></h1>
+        <div class="poster-dish">🍲</div>
+        <div class="poster-caption">ABEKA JOINTS · STAFF DESK</div>
+      </div>
+      <form class="login-card" id="login-form">
+        <div class="kicker kicker-dark">TEAM ACCESS</div>
+        <h2>Welcome back.</h2>
+        <p>Sign in with the name and password set up by the shop.</p>
+        <label class="field-label">First name<input name="firstName" required autocomplete="username" placeholder="Your first name"></label>
+        <label class="field-label">Password<input name="password" type="password" required autocomplete="current-password" placeholder="Your password"></label>
+        <div class="login-error" id="login-error" role="alert"></div>
+        <button class="button button-green button-wide" type="submit">Sign in <span>→</span></button>
+        <small class="login-footnote">Staff accounts are created privately by the shop owner. There is no public sign-up.</small>
+      </form>
+    </section>
+
+    <section class="staff-app hidden" id="staff-app">
+      <div class="staff-welcome">
+        <div><div class="kicker kicker-dark">STAFF DESK</div><h1>Good evening, <em id="staff-name">team.</em></h1><p>Orders, customers, and today's close-out in one place.</p></div>
+        <button class="button button-outline" id="signout-button">Sign out <span>↗</span></button>
+      </div>
+      <nav class="staff-tabs" aria-label="Staff tools">
+        <button class="staff-tab active" data-panel="orders-panel">Orders <span class="nav-count" id="active-order-count">0</span></button>
+        <button class="staff-tab" data-panel="preorders-panel">Pre-orders</button>
+        <button class="staff-tab" data-panel="customers-panel">Regulars</button>
+        <button class="staff-tab" data-panel="profit-panel">Daily profit</button>
+      </nav>
+      <section class="staff-panel" id="orders-panel">
+        <div class="staff-panel-head"><div><h2>Tonight's tickets</h2><p>Customer orders appear here as soon as they're placed.</p></div><button class="button button-outline" id="refresh-orders">↻ Refresh</button></div>
+        <div class="staff-stats" id="staff-stats"></div>
+        <div class="order-filters">
+          <label class="sr-only" for="order-filter">Filter orders</label>
+          <select id="order-filter"><option value="active">Open orders</option><option value="all">All orders</option><option value="cancelled">Cancelled</option></select>
+        </div>
+        <div class="staff-order-list" id="staff-order-list"></div>
+      </section>
+      <section class="staff-panel hidden" id="preorders-panel">
+        <div class="staff-panel-head"><div><h2>On the calendar</h2><p>Future orders, kept separate from tonight's rush.</p></div></div>
+        <div class="staff-order-list" id="preorder-list"></div>
+      </section>
+      <section class="staff-panel hidden" id="customers-panel">
+        <div class="staff-panel-head"><div><h2>The regulars</h2><p>Repeat customers by order count. Keep their number handy.</p></div><label class="customer-search">⌕ <input id="customer-search" placeholder="Find a name or number"></label></div>
+        <div class="customer-table-wrap"><table class="customer-table"><thead><tr><th>Customer</th><th>Phone</th><th>Number</th><th>Orders</th><th>Last order</th></tr></thead><tbody id="customer-table-body"></tbody></table></div>
+        <div class="empty-staff hidden" id="customer-empty">No customers yet. Online customers will appear here after their first order.</div>
+      </section>
+      <section class="staff-panel hidden" id="profit-panel">
+        <div class="staff-panel-head"><div><h2>Close the books.</h2><p>Paid sales less the costs you enter equals today's profit.</p></div></div>
+        <div class="profit-date-row"><label class="field-label">Business date<input type="date" id="profit-date"></label><button class="button button-outline" id="refresh-profit">Load date</button></div>
+        <div class="profit-summary" id="profit-summary"></div>
+        <form class="cost-form" id="cost-form">
+          <div class="cost-form-head"><div><h3>Today's costs</h3><p>Enter ingredients, wages, delivery, rent, or any other business costs.</p></div><button class="button button-outline" type="button" id="add-cost-row">＋ Add a cost</button></div>
+          <div id="cost-rows"></div>
+          <button class="button button-green" type="submit">Save daily close-out <span>→</span></button>
+          <p class="profit-footnote">Revenue counts paid orders for the selected date, excluding cancelled orders. Saving records the staff name and close-out time.</p>
+        </form>
+      </section>
+      <div id="staff-toast" class="toast" role="status" aria-live="polite"></div>
+    </section>
+  </main>
+  <div id="print-receipt" class="print-only"></div>
+</body>
+</html>
